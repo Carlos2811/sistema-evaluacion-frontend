@@ -1,69 +1,74 @@
-# React + TypeScript + Vite
+---
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 📌 README para el **Frontend**
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# 🎯 Sistema de Evaluaciones - Frontend
 
-## Expanding the ESLint configuration
+Este proyecto implementa el **frontend** de la aplicación de evaluaciones, construido con **React, TypeScript, Vite** y **Material UI**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Tecnologías
+- React 18 + Vite
+- TypeScript
+- React Router DOM
+- Material UI
+- Axios (para llamadas a la API)
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 📦 Instalación y configuración
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clonar el repositorio:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+   git clone <repo-url>
+   cd sistema-evaluacion-frontend
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2. Instalar dependencias:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+npm install
+
+3. Crear archivo .env en la raíz:
+
+VITE_API_URL="http://localhost:4000/api"
+
+▶️ Ejecutar el proyecto
+
+1. Modo desarrollo:
+npm run dev
+2. Build de producción:
+npm run build
+npm run preview
+📚 Páginas principales:
+
+Home (/)
+Lista todos los cursos disponibles (GET /api/cursos)
+Curso (/curso/:cursoId)
+Lista todas las lecciones de un curso (GET /api/cursos/:id/lecciones)
+Evaluación (/evaluacion/:leccionId)
+Presenta preguntas de una lección y valida respuestas (GET /api/lecciones/:id/preguntas, POST /api/evaluar)
+Nuevo Curso (/nuevo-curso)
+Formulario para agregar un nuevo curso (POST /api/cursos)
+
+📂 Estructura de carpetas
+sistema-evaluacion-frontend/
+ ├─ src/
+ │   ├─ pages/
+ │   │   ├─ Home.tsx
+ │   │   ├─ Curso.tsx
+ │   │   ├─ Evaluacion.tsx
+ │   │   └─ NuevoCurso.tsx
+ │   ├─ api.ts
+ │   ├─ App.tsx
+ │   └─ main.tsx
+ ├─ package.json
+ └─ tsconfig.json
+
+📸 Vista previa
+
+Home: listado de cursos
+
+Curso: listado de lecciones
+
+Evaluación: preguntas con validación en tiempo real
+
+Nuevo Curso: formulario para agregar cursos
